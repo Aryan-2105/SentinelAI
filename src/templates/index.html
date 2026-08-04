@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SentinelAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-5">
+        🛡️ SentinelAI
+    </h1>
+
+    <div class="card shadow p-4">
+
+        <h3>Analyze PCAP File</h3>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <input
+                class="form-control mb-3"
+                type="file"
+                name="pcap_file"
+                required
+            >
+
+            <button class="btn btn-primary" type="submit">
+                Analyze PCAP
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h3>Live Network Analysis</h3>
+
+        <form action="/live_capture" method="POST">
+
+            <button
+                class="btn btn-success"
+                type="submit">
+
+                Capture Live Traffic
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelAI Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark rounded shadow mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">🛡️ SentinelAI</a>
+        <span class="navbar-text text-light">
+            AI-Powered Network Traffic Analysis & Threat Detection
+        </span>
+    </div>
+</nav>
+
+    <!-- Export Buttons -->
+    <div class="mb-4 text-center">
+
+        <a href="/export/json" class="btn btn-primary me-2">
+            Export JSON
+        </a>
+
+        <a href="/export/csv" class="btn btn-success">
+            Export CSV
+        </a>
+
+    </div>
+
+    <!-- Threat Alerts -->
+    <div class="mb-4">
+
+        <h3 class="text-danger">Threat Alerts</h3>
+
+        {% if alerts %}
+
+            <div class="alert alert-warning">
+
+                <ul class="mb-0">
+
+                    {% for alert in alerts %}
+
+                    <li>
+
+                        <strong>{{ alert.type }}</strong>
+
+                        <br>
+
+                        Source :
+                        {{ alert.source }}
+
+                        <br>
+
+                        {% if alert.type == "Port Scan" %}
+
+                            Ports Scanned :
+                            {{ alert.ports_scanned }}
+
+                        {% elif alert.type == "SYN Flood" %}
+
+                            SYN Packets :
+                            {{ alert.syn_packets }}
+
+                        {% elif alert.type == "ICMP Flood" %}
+
+                            ICMP Packets :
+                            {{ alert.icmp_packets }}
+
+                        {% endif %}
+
+                    </li>
+
+                    <hr>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-success">
+
+                No Threats Detected ✅
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- AI Summary -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <h3>🤖 AI Security Summary</h3>
+
+            <pre style="white-space: pre-wrap;">{{ ai_summary }}</pre>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics Cards -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center h-100">
+
+                <div class="card-body">
+
+                    <div class="display-4">📦</div>
+                    <h2>{{ statistics.total_packets }}</h2>
+                    <p class="text-muted">Total Packets</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center h-100">
+
+                <div class="card-body">
+
+                    <div class="display-4">📊</div>
+                    <h2>{{ statistics.average_packet_size }}</h2>
+                    <p class="text-muted">Average Packet Size (Bytes)</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center h-100">
+
+                <div class="card-body">
+
+                    <div class="display-4">🌐</div>
+                    <h2>{{ statistics.protocol_distribution|length }}</h2>
+                    <p class="text-muted">Protocol Types</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Risk Score -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body text-center">
+
+            <h3>Risk Score</h3>
+
+        <h1 class="display-3">{{ risk.score }}/100</h1>
+
+<div class="progress mt-3 mb-3" style="height:20px;">
+  <div class="progress-bar
+  {% if risk.level == "High" %}
+  bg-danger
+  {% elif risk.level == "Medium" %}
+  bg-warning
+  {% else %}
+  bg-success
+  {% endif %}"
+  role="progressbar"
+  style="width: {{ risk.score }}%;"></div>
+</div>
+
+        {% if risk.level == "High" %}
+
+            <span class="badge bg-danger fs-5">
+                {{ risk.level }}
+            </span>
+
+        {% elif risk.level == "Medium" %}
+
+            <span class="badge bg-warning text-dark fs-5">
+                {{ risk.level }}
+            </span>
+
+        {% else %}
+
+            <span class="badge bg-success fs-5">
+                {{ risk.level }}
+            </span>
+
+        {% endif %}
+
+        </div>
+
+    </div>
+    <!-- Protocol Chart -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <h3>Protocol Distribution</h3>
+
+            {{ chart|safe }}
+
+        </div>
+
+    </div>
+
+    <!-- Protocol Distribution -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <h3>Protocol Distribution</h3>
+
+            <ul>
+
+                {% for protocol, count in statistics.protocol_distribution.items() %}
+
+                <li>
+
+                    {{ protocol }} : {{ count }}
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- NEW : Detected Services -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <h3>Detected Services</h3>
+
+            {% if statistics.service_distribution %}
+
+            <ul>
+
+                {% for service, count in statistics.service_distribution.items() %}
+
+                <li>
+
+                    {{ service }} : {{ count }}
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <p>No Common Services Detected.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Top Source IPs -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <h3>Top Source IPs</h3>
+
+            <ul>
+
+                {% for ip, count in statistics.top_source_ips %}
+
+                <li>
+
+                    {{ ip }} : {{ count }}
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Top Destination IPs -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <h3>Top Destination IPs</h3>
+
+            <ul>
+
+                {% for ip, count in statistics.top_destination_ips %}
+
+                <li>
+
+                    {{ ip }} : {{ count }}
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Packet Table -->
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h3>Packet Details</h3>
+
+            <table class="table table-striped table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Time</th>
+                        <th>Version</th>
+                        <th>Source IP</th>
+                        <th>Destination IP</th>
+                        <th>Source Port</th>
+                        <th>Destination Port</th>
+                        <th>Protocol</th>
+                        <th>Packet Size</th>
+                        <th>TTL</th>
+                        <th>TCP Flags</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for packet in packets %}
+
+                    <tr>
+
+                        <td>{{ packet.timestamp }}</td>
+                        <td>{{ packet.ip_version }}</td>
+                        <td>{{ packet.src_addr }}</td>
+                        <td>{{ packet.dst_addr }}</td>
+                        <td>{{ packet.src_port }}</td>
+                        <td>{{ packet.dst_port }}</td>
+                        <td>{{ packet.protocol }}</td>
+                        <td>{{ packet.packet_size }}</td>
+                        <td>{{ packet.ttl }}</td>
+                        <td>{{ packet.tcp_flags }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

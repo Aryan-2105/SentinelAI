@@ -1,0 +1,46 @@
+{
+    "statistics": {
+        "total_packets": 1,
+        "protocol_distribution": {
+            "TCP": 1
+        },
+        "top_source_ips": [
+            [
+                "10.0.0.5",
+                1
+            ]
+        ],
+        "top_destination_ips": [
+            [
+                "207.46.134.94",
+                1
+            ]
+        ],
+        "average_packet_size": 207.0
+    },
+    "alerts": [
+        {
+            "type": "Service Detected",
+            "port": 80,
+            "service": "HTTP",
+            "source": "10.0.0.5",
+            "destination": "207.46.134.94",
+            "protocol": "TCP"
+        }
+    ],
+    "ai_summary": "**Network Summary**: A single TCP packet was detected, originating from 10.0.0.5 and destined for 207.46.134.94, a Microsoft-owned IP address, on port 80 (HTTP).\n\n**Threat Assessment**: The traffic appears to be a standard HTTP request, but the lack of additional context raises concerns about potential reconnaissance or data exfiltration.\n\n**Risk Level**: Medium\n\n**Security Recommendations**: \n- Monitor the IP address 10.0.0.5 for suspicious activity.\n- Inspect the packet contents to determine the nature of the HTTP request.\n- Implement a web application firewall to detect and prevent potential attacks on port 80.",
+    "packets": [
+        {
+            "ip_version": 4,
+            "src_addr": "10.0.0.5",
+            "dst_addr": "207.46.134.94",
+            "src_port": 3267,
+            "dst_port": 80,
+            "protocol": "TCP",
+            "packet_size": 207,
+            "timestamp": "1041342931.300000",
+            "ttl": 128,
+            "tcp_flags": "PA"
+        }
+    ]
+}

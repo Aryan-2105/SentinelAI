@@ -1,131 +1,261 @@
 # 🛡️ SentinelAI
 
-> **Building an AI-Powered Deep Packet Inspection (DPI) Framework from Scratch**
+> AI-Powered Network Traffic Analysis & Threat Detection System
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)]()
-[![Scapy](https://img.shields.io/badge/Scapy-2.7.0-green?style=for-the-badge)]()
-[![uv](https://img.shields.io/badge/Package_Manager-uv-purple?style=for-the-badge)]()
-[![Status](https://img.shields.io/badge/Project-Active-success?style=for-the-badge)]()
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)]()
+SentinelAI is a Flask-based network traffic analysis platform that analyzes PCAP files and live network traffic to identify suspicious activities. The application parses packets using Scapy, generates protocol and service statistics, detects common network attacks, visualizes traffic through an interactive dashboard, and uses a Large Language Model (Groq LLM) to generate AI-powered security summaries.
 
 ---
 
-## 📖 About
+## 📌 Features
 
-SentinelAI is a long-term engineering project focused on building a modern **Deep Packet Inspection (DPI)** framework from scratch using Python.
-
-Starting with packet capture and networking fundamentals, the project gradually evolves into an AI-powered network security platform capable of protocol analysis, flow tracking, rule-based detection, traffic statistics, and intelligent threat detection.
-
-This repository documents the complete engineering journey—from capturing the first packet to designing a scalable packet analysis framework and, eventually, an AI-assisted security system.
+- 📂 PCAP File Analysis
+- 🌐 Live Network Packet Capture
+- 📊 Protocol Distribution Visualization
+- 🌍 Service Detection
+- 🚨 Port Scan Detection
+- ⚡ SYN Flood Detection
+- 📡 ICMP Flood Detection
+- 📈 Risk Score Calculation
+- 🤖 AI-Powered Security Summary (Groq LLM)
+- 📤 Export Analysis as CSV
+- 📄 Export Analysis as JSON
+- 📋 Interactive Packet Dashboard
 
 ---
 
-## 🎯 Project Vision
+## 🏗️ Architecture
 
 ```
-Live Network Traffic / PCAP
-            │
-            ▼
-      Packet Capture
-            │
-            ▼
-      Packet Parser
-            │
-            ▼
-      Flow Tracking
-            │
-            ▼
-      Rule Engine
-            │
-            ▼
-    Statistics Engine
-            │
-            ▼
-      Risk Analysis
-            │
-            ▼
-    AI Threat Detection
-            │
-            ▼
- Interactive Dashboard
+                +----------------------+
+                |   Upload PCAP File   |
+                |   Live Capture       |
+                +----------+-----------+
+                           |
+                           ▼
+                    Packet Parser
+                       (Scapy)
+                           |
+                           ▼
+                 Parsed Packet Objects
+                  /                  \
+                 /                    \
+                ▼                      ▼
+       Statistics Engine      Threat Detector
+                \                      /
+                 \                    /
+                  ▼                  ▼
+                  Risk Calculator
+                         |
+                         ▼
+                  AI Summary (Groq)
+                         |
+                         ▼
+                 Interactive Dashboard
+                         |
+                +--------+--------+
+                |                 |
+                ▼                 ▼
+           CSV Export       JSON Export
 ```
-
----
-
-## 🚀 Current Progress
-
-| Module | Status |
-|---------|--------|
-| Networking Fundamentals | ✅ Completed |
-| Scapy Setup & Live Packet Capture | ✅ Completed |
-| Packet Reader | ✅ Completed |
-| Basic Packet Parser (IPv4 & IPv6) | ✅ Completed |
-| Transport Layer Parsing (TCP/UDP) | 🚧 Next |
-| Flow Tracking | ⏳ Planned |
-| Rule Engine | ⏳ Planned |
-| Statistics Engine | ⏳ Planned |
-| Risk Analysis | ⏳ Planned |
-| AI Threat Detection | ⏳ Planned |
-| Interactive Dashboard | ⏳ Planned |
-
----
-
-## ✨ Current Features
-
-- ✅ Capture live network packets using Scapy
-- ✅ Read and inspect packet layers
-- ✅ Parse both IPv4 and IPv6 packets
-- ✅ Extract source and destination IP addresses
-- ✅ Detect IP version automatically
-- ✅ Return structured packet information for further analysis
-
-Example Output:
-
-```python
-{
-    "ip_version": 4,
-    "src_addr": "192.168.29.240",
-    "dst_addr": "192.168.29.1"
-}
-```
-
----
-
-## 📚 Learning Journal
-
-Every development session is documented with implementation details, design decisions, and key networking concepts.
-
-| Day | Documentation | Status |
-|-----|---------------|--------|
-| Day 00 | `docs/Day-00-Networking-Fundamentals.md` | ✅ |
-| Day 01 | `docs/Day-01-Packet-Parser.md` | ✅ |
 
 ---
 
 ## 🛠️ Tech Stack
 
-- Python 3.10+
+### Backend
+
+- Python
+- Flask
 - Scapy
-- uv Package Manager
-- VS Code
-- Git & GitHub
+
+### AI
+
+- Groq API
+- Llama 3.3
+
+### Visualization
+
+- Plotly
+- Bootstrap 5
+
+### Data Processing
+
+- Collections
+- JSON
+- CSV
 
 ---
 
-## 🎯 Roadmap
+## 📂 Project Structure
 
-- [x] Learn networking fundamentals
-- [x] Capture live packets
-- [x] Build the first packet parser
-- [x] Support IPv4 and IPv6
-- [ ] Parse TCP, UDP, and ICMP
-- [ ] Extract ports and protocol information
-- [ ] Build flow tracking
-- [ ] Implement packet statistics
-- [ ] Add rule-based detection
-- [ ] Integrate AI-based threat detection
-- [ ] Develop an interactive dashboard
+```text
+SentinelAI
+│
+├── src
+│   ├── ai
+│   ├── analyzer
+│   ├── detector
+│   ├── exporter
+│   ├── parser
+│   ├── templates
+│   ├── visualization
+│   ├── config.py
+│   └── app.py
+│
+├── uploads
+├── exports
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
 ---
 
-> **"Don't just use networking tools. Build one."**
+## 🚀 Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/SentinelAI.git
+```
+
+Move into the project
+
+```bash
+cd SentinelAI
+```
+
+Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment
+
+Windows
+
+```bash
+.venv\Scripts\activate
+```
+
+Linux / macOS
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application
+
+```bash
+python src/app.py
+```
+
+---
+
+## 📊 Dashboard Features
+
+The dashboard provides:
+
+- Total Packet Count
+- Average Packet Size
+- Protocol Distribution Chart
+- Service Distribution
+- Top Source IPs
+- Top Destination IPs
+- Threat Alerts
+- Risk Score
+- AI Security Summary
+- Packet Details Table
+- CSV Export
+- JSON Export
+
+---
+
+## 🚨 Threat Detection
+
+SentinelAI currently detects the following attacks:
+
+| Threat | Description |
+|---------|-------------|
+| Port Scan | Detects hosts accessing many destination ports within the capture. |
+| SYN Flood | Detects excessive TCP SYN packets from the same source. |
+| ICMP Flood | Detects unusually high ICMP traffic from a single source. |
+
+---
+
+## 🤖 AI Security Summary
+
+SentinelAI integrates the Groq LLM to generate a natural-language security report.
+
+The AI summarizes:
+
+- Network Overview
+- Traffic Statistics
+- Detected Services
+- Security Threats
+- Risk Assessment
+- Security Recommendations
+
+---
+
+## 📤 Export Support
+
+Generated reports can be exported as:
+
+- CSV
+- JSON
+
+These reports can be used for documentation or further analysis.
+
+---
+
+## 📸 Screenshots
+
+### Home Page
+
+> *(Add screenshot here)*
+
+### Dashboard
+
+> *(Add screenshot here)*
+
+### Threat Detection
+
+> *(Add screenshot here)*
+
+### AI Summary
+
+> *(Add screenshot here)*
+
+---
+
+## 🔮 Future Improvements
+
+- Real-time dashboard updates using WebSockets
+- Machine Learning based anomaly detection
+- User authentication
+- Multi-user support
+- PDF report generation
+- Threat intelligence integration
+- Docker deployment
+
+---
+
+## 👨‍💻 Author
+
+**Aryan Roy**
+
+B.Tech – Artificial Intelligence & Machine Learning
+
+---
+
+## ⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub.
