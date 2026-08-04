@@ -98,20 +98,6 @@
 
     </div>
 
-    <!-- AI Summary -->
-
-    <div class="card shadow mb-4">
-
-        <div class="card-body">
-
-            <h3>🤖 AI Security Summary</h3>
-
-            <pre style="white-space: pre-wrap;">{{ ai_summary }}</pre>
-
-        </div>
-
-    </div>
-
     <!-- Statistics Cards -->
 
     <div class="row mb-4">
@@ -212,7 +198,44 @@
         </div>
 
     </div>
-    <!-- Protocol Chart -->
+    
+    <!-- Performance Metrics -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <h3>⚡ Performance Metrics</h3>
+
+            <div class="row text-center">
+
+                <div class="col-md-3">
+                    <h5>Total Packets</h5>
+                    <p class="fs-4 fw-bold">{{ statistics.total_packets }}</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Parsing Success</h5>
+                    <p class="fs-4 fw-bold text-success">{{ success_rate }}%</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Analysis Time</h5>
+                    <p class="fs-4 fw-bold text-primary">{{ analysis_time }} sec</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Throughput</h5>
+                    <p class="fs-4 fw-bold text-warning">{{ throughput }} pkt/sec</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- Protocol Chart -->
 
     <div class="card shadow mb-4">
 
@@ -221,32 +244,6 @@
             <h3>Protocol Distribution</h3>
 
             {{ chart|safe }}
-
-        </div>
-
-    </div>
-
-    <!-- Protocol Distribution -->
-
-    <div class="card shadow mb-4">
-
-        <div class="card-body">
-
-            <h3>Protocol Distribution</h3>
-
-            <ul>
-
-                {% for protocol, count in statistics.protocol_distribution.items() %}
-
-                <li>
-
-                    {{ protocol }} : {{ count }}
-
-                </li>
-
-                {% endfor %}
-
-            </ul>
 
         </div>
 
@@ -333,6 +330,20 @@
                 {% endfor %}
 
             </ul>
+
+        </div>
+
+    </div>
+
+    <!-- AI Summary -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <h3>🤖 AI Security Summary</h3>
+
+            <pre style="white-space: pre-wrap;">{{ ai_summary }}</pre>
 
         </div>
 

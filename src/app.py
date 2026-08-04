@@ -1,4 +1,5 @@
 import os
+import time
 
 from flask import Flask, render_template, request, send_file
 from scapy.all import rdpcap, sniff
@@ -69,10 +70,14 @@ def upload():
     # Read PCAP
     packets = rdpcap(file_path)
 
+    start_time = time.perf_counter()
+
     # Parse
     parser = PacketParser()
 
     parsed_packets = []
+    successful = 0
+    failed = 0
 
     for packet in packets:
 
@@ -80,6 +85,15 @@ def upload():
 
         if result:
             parsed_packets.append(result)
+            successful += 1
+        else:
+            failed += 1
+
+    success_rate = round(
+        (successful / len(packets)) * 100,
+        2
+    ) if len(packets) > 0 else 0
+
 
     # Statistics
     statistics = generate_statistics(parsed_packets)
@@ -104,6 +118,15 @@ def upload():
             "AI Summary is currently unavailable."
         )
 
+    end_time = time.perf_counter()
+    analysis_time = round(
+        end_time - start_time,
+        3
+    )
+    throughput = round(
+        statistics["total_packets"] / analysis_time,
+        2
+    ) if analysis_time > 0 else 0
     # Chart
     chart = protocol_chart(
         statistics["protocol_distribution"]
@@ -123,6 +146,9 @@ def upload():
         chart=chart,
         ai_summary=ai_summary,
         risk=risk,
+        success_rate=success_rate,
+        analysis_time=analysis_time,
+        throughput=throughput
     )
 
 # ==========================================================
@@ -141,9 +167,13 @@ def live_capture():
         timeout=10
     )
 
+    start_time = time.perf_counter()
+
     parser = PacketParser()
 
     parsed_packets = []
+    successful = 0
+    failed = 0
 
     for packet in packets:
 
@@ -151,6 +181,14 @@ def live_capture():
 
         if result:
             parsed_packets.append(result)
+            successful += 1
+        else:
+            failed += 1
+
+    success_rate = round(
+        (successful / len(packets)) * 100,
+        2
+    ) if len(packets) > 0 else 0    
 
     statistics = generate_statistics(parsed_packets)
 
@@ -171,6 +209,16 @@ def live_capture():
             "AI Summary is currently unavailable."
         )
 
+    end_time = time.perf_counter()
+    analysis_time = round(
+        end_time - start_time,
+        3
+    )
+    throughput = round(
+        statistics["total_packets"] / analysis_time,
+        2
+    ) if analysis_time > 0 else 0
+
     chart = protocol_chart(
         statistics["protocol_distribution"]
     )
@@ -188,6 +236,9 @@ def live_capture():
         chart=chart,
         ai_summary=ai_summary,
         risk=risk,
+        success_rate=success_rate,
+        analysis_time=analysis_time,
+        throughput=throughput
     )
 
 # ==========================================================
